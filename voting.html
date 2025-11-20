@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f2f5;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: linear-gradient(135deg, #4CAF50, #66bb6a);
+            color: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .vote-option {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vote-option label {
+            font-size: 18px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.5);
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #2196F3;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #1976d2;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Unique style for the result message */
+        #result h2 {
+            background-color: #e1f5fe;
+            padding: 10px;
+            border-radius: 5px;
+            color: #2196F3;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Mobile responsiveness */
+        @media screen and (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            button {
+                font-size: 16px;
+            }
+
+            .vote-option label {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Online Voting System</h1>
+        <form id="votingForm">
+            <div class="vote-option">
+                <input type="radio" name="option" value="Option 1" id="option1">
+                <label for="option1">Option 1</label>
+            </div>
+            <div class="vote-option">
+                <input type="radio" name="option" value="Option 2" id="option2">
+                <label for="option2">Option 2</label>
+            </div>
+            <div class="vote-option">
+                <input type="radio" name="option" value="Option 3" id="option3">
+                <label for="option3">Option 3</label>
+            </div>
+            <button type="button" onclick="submitVote()">Submit Vote</button>
+        </form>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function submitVote() {
+            const form = document.getElementById('votingForm');
+            const formData = new FormData(form);
+            const selectedOption = formData.get('option');
+            const resultDiv = document.getElementById('result');
+
+            if (selectedOption) {
+                resultDiv.innerHTML = `<h2>Thank you for voting for <strong>${selectedOption}</strong>!</h2>`;
+                form.reset();
+            } else {
+                resultDiv.innerHTML = `<h2>Please select an option before submitting.</h2>`;
+            }
+        }
+    </script>
+</body>
+
+</html>
